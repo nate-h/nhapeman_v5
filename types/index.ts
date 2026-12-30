@@ -12,16 +12,9 @@ export interface Project {
   bgColor?: string;
 }
 
-export interface Skill {
-  name: string;
-  category: string;
-  level?: number;
-}
-
-export interface ContactFormData {
-  name: string;
-  email: string;
-  message: string;
+export interface ExperienceGroup {
+  title: string;
+  bullets: string[];
 }
 
 export interface Experience {
@@ -30,8 +23,15 @@ export interface Experience {
   logoUrl?: string;
   position: string;
   period: string;
-  description: ReactNode;
+  summary: string;
+  groups: ExperienceGroup[];
   tags: string[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
 }
 
 export interface Book {

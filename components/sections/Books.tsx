@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { books } from "@/lib/data";
+import { books } from "@/lib/books";
 import { useRef, useState, useEffect } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
@@ -13,8 +13,8 @@ export default function Books() {
   const checkScroll = () => {
     if (scrollContainerRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-      setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+      setCanScrollLeft(scrollLeft > 4);
+      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 4);
     }
   };
 
@@ -23,10 +23,10 @@ export default function Books() {
     const container = scrollContainerRef.current;
 
     if (container) {
-      container.addEventListener("scroll", checkScroll);
+      container.addEventListener("scroll", checkScroll, { passive: true });
     }
 
-    window.addEventListener("resize", checkScroll);
+    window.addEventListener("resize", checkScroll, { passive: true });
 
     return () => {
       if (container) {
@@ -37,18 +37,19 @@ export default function Books() {
   }, []);
 
   const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 400;
-      const newScrollLeft =
-        direction === "left"
-          ? scrollContainerRef.current.scrollLeft - scrollAmount
-          : scrollContainerRef.current.scrollLeft + scrollAmount;
+    const container = scrollContainerRef.current;
+    if (!container) return;
 
-      scrollContainerRef.current.scrollTo({
-        left: newScrollLeft,
-        behavior: "smooth",
-      });
-    }
+    const scrollAmount = Math.max(300, Math.round(container.clientWidth * 0.8));
+    const newScrollLeft =
+      direction === "left"
+        ? container.scrollLeft - scrollAmount
+        : container.scrollLeft + scrollAmount;
+
+    container.scrollTo({
+      left: newScrollLeft,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -58,72 +59,81 @@ export default function Books() {
           Influential Career Reads
         </h2>
         <p className="text-center text-slate-300 mb-12 max-w-2xl mx-auto">
-          Beyond writing code, software engineering depends on a broad set of skills: communication,
-          persuasion, initiative, leadership, resilience, developing other leaders, aligning
-          incentives, and staying agile without falling into bureaucracy. Books like Turn the Ship
-          Around and No Rules Rules have shaped me in those areas. Others have pushed me to
-          contribute to anything that strengthens my country, such as Skunk Works or Apple in China.
+          Beyond writing code, engineering relies on communication, persuasion, initiative,
+          leadership, and aligning incentives without falling into bureaucracy. Books like Turn the
+          Ship Around! and No Rules Rules shaped how I work with teams, while Skunk Works, Chip War,
+          and Apple in China reinforced my interest in hardware resilience and high-stakes
+          engineering.
         </p>
 
         {/* Horizontal Scrolling Container */}
-        <div className="bg-gradient-to-br from-slate-800/90 to-emerald-900/50 backdrop-blur-md rounded-xl p-8 border border-emerald-500/40 hover:border-teal-400/60 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/30">
-          <div className="relative">
-            {/* Left Scroll Button */}
-            {canScrollLeft && (
+        <div className="bg-slate-900/75 backdrop-blur-md rounded-xl p-6 sm:p-8 border border-emerald-500/25 hover:border-teal-400/50 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/20">
+          {/* Carousel Header Controls (never overlaps covers) */}
+          <div className="flex items-center justify-between mb-5">
+            <span className="text-sm text-slate-400 font-medium">{books.length} books</span>
+            <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => scroll("left")}
-                className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white p-4 rounded-full shadow-xl shadow-emerald-500/50 hover:shadow-emerald-400/70 transition-all hover:scale-110"
-                aria-label="Scroll left"
+                disabled={!canScrollLeft}
+                className="p-2.5 rounded-full bg-slate-950/70 border border-emerald-500/30 text-emerald-300 hover:border-cyan-400 hover:text-cyan-300 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
+                aria-label="Scroll books left"
               >
-                <FaChevronLeft className="text-lg" />
+                <FaChevronLeft className="text-sm" aria-hidden="true" />
               </button>
-            )}
-
-            {/* Right Scroll Button */}
-            {canScrollRight && (
               <button
+                type="button"
                 onClick={() => scroll("right")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white p-4 rounded-full shadow-xl shadow-emerald-500/50 hover:shadow-emerald-400/70 transition-all hover:scale-110"
-                aria-label="Scroll right"
+                disabled={!canScrollRight}
+                className="p-2.5 rounded-full bg-slate-950/70 border border-emerald-500/30 text-emerald-300 hover:border-cyan-400 hover:text-cyan-300 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
+                aria-label="Scroll books right"
               >
-                <FaChevronRight className="text-lg" />
+                <FaChevronRight className="text-sm" aria-hidden="true" />
               </button>
-            )}
+            </div>
+          </div>
 
-            {/* Gradient Fade Left */}
-            <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-slate-800/90 to-transparent z-10 pointer-events-none"></div>
-
-            {/* Gradient Fade Right */}
-            <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-slate-800/90 to-transparent z-10 pointer-events-none"></div>
+          <div className="relative">
+            {/* Conditional Gradient Fades */}
+            <div
+              aria-hidden="true"
+              className={`absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-slate-900/95 to-transparent z-10 pointer-events-none transition-opacity duration-200 ${
+                canScrollLeft ? "opacity-100" : "opacity-0"
+              }`}
+            />
+            <div
+              aria-hidden="true"
+              className={`absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-slate-900/95 to-transparent z-10 pointer-events-none transition-opacity duration-200 ${
+                canScrollRight ? "opacity-100" : "opacity-0"
+              }`}
+            />
 
             {/* Scrollable Books */}
-            <div ref={scrollContainerRef} className="overflow-x-auto pb-4 scrollbar-hide">
-              <div className="flex gap-6 px-4">
-                {books.map((book, index) => {
-                  const searchQuery = `${book.title} ${book.author}`.replace(/\s+/g, "+");
+            <div
+              ref={scrollContainerRef}
+              className="overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory"
+            >
+              <div className="flex gap-6">
+                {books.map((book) => {
+                  const searchQuery = encodeURIComponent(`${book.title} ${book.author}`);
                   const googleBooksUrl = `https://www.google.com/search?tbo=p&tbm=bks&q=${searchQuery}`;
-                  const bookNumber = index + 1;
-                  const totalBooks = books.length;
 
                   return (
                     <a
-                      key={book.coverUrl}
+                      key={book.title}
                       href={googleBooksUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-shrink-0 w-40 group cursor-pointer block"
+                      className="flex-shrink-0 w-40 snap-start group cursor-pointer block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                     >
                       {/* Book Cover */}
-                      <div className="relative aspect-[2/3] mb-3 rounded-lg overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900 border border-emerald-500/20 group-hover:border-cyan-400/60 transition-all duration-300 shadow-lg group-hover:shadow-2xl group-hover:shadow-emerald-500/30">
-                        {/* Book Number Badge */}
-                        <div className="absolute top-2 right-2 bg-emerald-600/90 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-full z-10">
-                          {bookNumber}/{totalBooks}
-                        </div>
+                      <div className="relative aspect-[2/3] mb-3 rounded-lg overflow-hidden bg-slate-950 border border-emerald-500/20 group-hover:border-cyan-400/60 transition-all duration-300 shadow-lg group-hover:shadow-emerald-500/25">
                         {book.coverUrl ? (
                           <Image
                             src={book.coverUrl}
-                            alt={book.title}
+                            alt={`${book.title} by ${book.author}`}
                             fill
+                            sizes="160px"
                             className="object-cover"
                           />
                         ) : (
@@ -150,16 +160,6 @@ export default function Books() {
           </div>
         </div>
       </div>
-
-      <style jsx global>{`
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
     </section>
   );
 }

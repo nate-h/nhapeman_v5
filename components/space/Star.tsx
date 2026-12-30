@@ -1,27 +1,26 @@
 interface StarProps {
-  id: number;
-  x: number;
-  y: number;
+  nx: number;
+  ny: number;
   size: number;
   animationDuration: number;
   animationDelay: number;
-  parallaxOffset: number;
+  reducedMotion?: boolean;
 }
 
 export default function Star({
-  x,
-  y,
+  nx,
+  ny,
   size,
   animationDuration,
   animationDelay,
-  parallaxOffset,
+  reducedMotion = false,
 }: StarProps) {
   return (
     <div
       className="absolute"
       style={{
-        left: `${x}px`,
-        top: `${y - parallaxOffset * 0.5}px`, // Different parallax speed
+        left: `${nx * 100}%`,
+        top: `${ny * 100}%`,
       }}
     >
       <svg
@@ -31,23 +30,27 @@ export default function Star({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <circle cx={size} cy={size} r={size * 0.5} fill="white">
-          <animate
-            attributeName="opacity"
-            values="0.3;1;0.3"
-            dur={`${animationDuration}s`}
-            begin={`${animationDelay}s`}
-            repeatCount="indefinite"
-          />
+        <circle cx={size} cy={size} r={size * 0.5} fill="white" opacity={reducedMotion ? 0.7 : 1}>
+          {!reducedMotion && (
+            <animate
+              attributeName="opacity"
+              values="0.3;1;0.3"
+              dur={`${animationDuration}s`}
+              begin={`${animationDelay}s`}
+              repeatCount="indefinite"
+            />
+          )}
         </circle>
-        <circle cx={size} cy={size} r={size} fill="white" opacity="0.3">
-          <animate
-            attributeName="opacity"
-            values="0;0.3;0"
-            dur={`${animationDuration}s`}
-            begin={`${animationDelay}s`}
-            repeatCount="indefinite"
-          />
+        <circle cx={size} cy={size} r={size} fill="white" opacity="0.25">
+          {!reducedMotion && (
+            <animate
+              attributeName="opacity"
+              values="0;0.3;0"
+              dur={`${animationDuration}s`}
+              begin={`${animationDelay}s`}
+              repeatCount="indefinite"
+            />
+          )}
         </circle>
       </svg>
     </div>
