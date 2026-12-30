@@ -8,7 +8,7 @@ export const experience: Experience[] = [
     position: "Software Engineer",
     period: "May 2026 - Present",
     summary:
-      "Anduril is a defense technology company building autonomous systems and hardware. I lead the software for end-of-line testing and burn-in of Sentry tower pan-tilt units (PTUs), owning architecture, releases, and production support while partnering daily with factory EOL and MRO technicians.",
+      "Anduril is a defense technology company building autonomous systems and hardware. I lead the Python-based end-of-line test and burn-in software for Sentry tower pan-tilt units (PTUs), owning it end to end from architecture and station imaging to releases and production floor support alongside factory EOL and MRO technicians.",
     groups: [
       {
         title: "End-of-Line Test & Burn-In Software",
@@ -20,10 +20,10 @@ export const experience: Experience[] = [
         ],
       },
       {
-        title: "Factory Imaging, Releases & CI Governance",
+        title: "Deployment, Releases & CI Governance",
         bullets: [
-          "Own imaging and flashing for factory stations across USB and netboot flows, including retries and recovery handling",
-          "Run releases end to end with NixOS images, release gating, and staged station rollouts",
+          "Own how the test software is imaged and flashed onto factory stations across USB and netboot flows, including retries and recovery handling",
+          "Run software releases end to end via NixOS station images, release gating, and staged station rollouts",
           "Enforced ruff, pyright, and automated tests in Nix builds with cross-repo version-bump gates",
           "Stood up new test stations and variants, helped launch PTU support at MRO for the latest units, and brought secure boot verification to production units and factory images",
         ],

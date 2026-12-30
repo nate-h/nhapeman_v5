@@ -34,13 +34,13 @@ export default function Hero() {
 
             <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto md:mx-0">
               I&apos;m a software engineer based in Los Angeles with 12+ years of experience
-              tackling challenging problems across defense hardware, hardware test automation,
-              machine learning, and geospatial visualization. I specialize in bridging the gap
-              between engineering and operations, collaborating closely with factory technicians,
+              tackling challenging problems across defense hardware, semiconductor testing, machine
+              learning, and geospatial visualization. I specialize in bridging the gap between
+              engineering and operations, collaborating closely with factory technicians,
               physicists, and annotators to build reliable software. I&apos;m currently a Software
-              Engineer at Anduril Industries, where I lead end-of-line test and burn-in software for
-              Sentry tower pan-tilt units, own station imaging and NixOS releases, and work hands-on
-              across Python, Rust, and embedded Linux.
+              Engineer at Anduril Industries, where I lead the Python-based end-of-line test and
+              burn-in software for Sentry tower pan-tilt units, owning it end to end from station
+              imaging and releases to production floor support.
             </p>
 
             {/* Primary CTAs & Social Links */}
