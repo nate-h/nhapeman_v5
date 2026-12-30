@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: write
 
@@ -19,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
@@ -66,5 +70,5 @@ jobs:
           cp /tmp/coverage.json coverage.json
           cp /tmp/vercel.json vercel.json
           git add coverage.json vercel.json
-          git commit -m "Update test coverage badge [skip ci]"
+          git commit --no-verify -m "Update test coverage badge [skip ci]"
           git push --force origin badges

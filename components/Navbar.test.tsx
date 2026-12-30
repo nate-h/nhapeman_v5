@@ -32,9 +32,10 @@ describe("Navbar", () => {
     await user.click(menuButton);
     expect(screen.getAllByText("Home").length).toBe(2);
 
-    // Escape closes mobile menu
+    // Escape closes mobile menu and restores focus to the toggle button
     await user.keyboard("{Escape}");
     expect(screen.getAllByText("Home").length).toBe(1);
+    expect(menuButton).toHaveFocus();
   });
 
   it("should update style on scroll and smooth-scroll anchor clicks", async () => {

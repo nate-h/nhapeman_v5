@@ -119,6 +119,7 @@ export default function ParallaxSpace() {
   );
 
   const starLayerRef = useRef<HTMLDivElement>(null);
+  const positionedLayerRef = useRef<HTMLDivElement>(null);
   const planetRef = useRef<HTMLDivElement>(null);
   const shootingStarRef = useRef<HTMLDivElement>(null);
   const laserRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -204,7 +205,7 @@ export default function ParallaxSpace() {
     }));
     let laserCooldown = 3800;
 
-    let scrollY = window.scrollY;
+    let scrollY = reducedMotion ? 0 : window.scrollY;
     let rafId: number | null = null;
     let lastTime = performance.now();
 
@@ -443,10 +444,8 @@ export default function ParallaxSpace() {
     };
 
     const handleScroll = () => {
+      if (reducedMotion) return;
       scrollY = window.scrollY;
-      if (reducedMotion) {
-        applyTransforms();
-      }
     };
 
     const handleResize = () => {
@@ -465,6 +464,9 @@ export default function ParallaxSpace() {
     };
 
     applyTransforms();
+    if (positionedLayerRef.current) {
+      positionedLayerRef.current.style.opacity = "1";
+    }
     startLoop();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -488,82 +490,88 @@ export default function ParallaxSpace() {
         ))}
       </div>
 
-      {/* Distant ringed planet (deepest parallax layer) */}
-      <div ref={planetRef} className="absolute top-0 left-0 will-change-transform">
-        <Planet />
-      </div>
-
-      {/* Occasional shooting star */}
+      {/* Positioned space elements stay hidden until hydrated transforms run */}
       <div
-        ref={shootingStarRef}
-        className="absolute top-0 left-0 will-change-transform opacity-0"
-        style={{
-          width: "110px",
-          height: "2px",
-          background:
-            "linear-gradient(to left, rgba(248, 250, 252, 0.95), rgba(103, 232, 249, 0.55) 35%, transparent)",
-          borderRadius: "9999px",
-          boxShadow: "0 0 6px rgba(103, 232, 249, 0.45)",
-        }}
-      />
+        ref={positionedLayerRef}
+        className="opacity-0 motion-safe:transition-opacity motion-safe:duration-300"
+      >
+        {/* Distant ringed planet (deepest parallax layer) */}
+        <div ref={planetRef} className="absolute top-0 left-0 will-change-transform">
+          <Planet />
+        </div>
 
-      {/* Subtle spaceship laser pulses */}
-      {LASER_POOL.map((i) => (
+        {/* Occasional shooting star */}
         <div
-          key={i}
-          ref={(el) => {
-            laserRefs.current[i] = el;
-          }}
+          ref={shootingStarRef}
           className="absolute top-0 left-0 will-change-transform opacity-0"
           style={{
-            width: "18px",
-            height: "2.5px",
+            width: "110px",
+            height: "2px",
             background:
-              "linear-gradient(to left, rgba(207, 250, 254, 0.95), rgba(45, 212, 191, 0.7) 55%, transparent)",
+              "linear-gradient(to left, rgba(248, 250, 252, 0.95), rgba(103, 232, 249, 0.55) 35%, transparent)",
             borderRadius: "9999px",
-            boxShadow: "0 0 6px rgba(34, 211, 238, 0.55)",
+            boxShadow: "0 0 6px rgba(103, 232, 249, 0.45)",
           }}
         />
-      ))}
 
-      {/* Asteroids */}
-      {ASTEROID_META.map((asteroid, i) => (
-        <div
-          key={asteroid.id}
-          ref={(el) => {
-            asteroidRefs.current[i] = el;
-          }}
-          className="absolute top-0 left-0 will-change-transform"
-        >
-          <Asteroid id={asteroid.id} size={asteroid.size} shape={asteroid.shape} />
-        </div>
-      ))}
+        {/* Subtle spaceship laser pulses */}
+        {LASER_POOL.map((i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              laserRefs.current[i] = el;
+            }}
+            className="absolute top-0 left-0 will-change-transform opacity-0"
+            style={{
+              width: "18px",
+              height: "2.5px",
+              background:
+                "linear-gradient(to left, rgba(207, 250, 254, 0.95), rgba(45, 212, 191, 0.7) 55%, transparent)",
+              borderRadius: "9999px",
+              boxShadow: "0 0 6px rgba(34, 211, 238, 0.55)",
+            }}
+          />
+        ))}
 
-      {/* Spaceships */}
-      {[0, 1, 2].map((i) => (
-        <div
-          key={i}
-          ref={(el) => {
-            spaceshipRefs.current[i] = el;
-          }}
-          className="absolute top-0 left-0 will-change-transform"
-        >
-          <Spaceship index={i} reducedMotion={reducedMotion} />
-        </div>
-      ))}
+        {/* Asteroids */}
+        {ASTEROID_META.map((asteroid, i) => (
+          <div
+            key={asteroid.id}
+            ref={(el) => {
+              asteroidRefs.current[i] = el;
+            }}
+            className="absolute top-0 left-0 will-change-transform"
+          >
+            <Asteroid id={asteroid.id} size={asteroid.size} shape={asteroid.shape} />
+          </div>
+        ))}
 
-      {/* Space Invader Aliens */}
-      {ALIEN_COLORS.map((color, i) => (
-        <div
-          key={i}
-          ref={(el) => {
-            alienRefs.current[i] = el;
-          }}
-          className="absolute top-0 left-0 will-change-transform"
-        >
-          <Alien color={color} />
-        </div>
-      ))}
+        {/* Spaceships */}
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              spaceshipRefs.current[i] = el;
+            }}
+            className="absolute top-0 left-0 will-change-transform"
+          >
+            <Spaceship index={i} reducedMotion={reducedMotion} />
+          </div>
+        ))}
+
+        {/* Space Invader Aliens */}
+        {ALIEN_COLORS.map((color, i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              alienRefs.current[i] = el;
+            }}
+            className="absolute top-0 left-0 will-change-transform"
+          >
+            <Alien color={color} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

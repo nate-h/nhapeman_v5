@@ -8,6 +8,7 @@ export interface Project {
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
+  liveLabel?: string;
   fullDescription?: ReactNode;
   bgColor?: string;
 }

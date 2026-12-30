@@ -40,15 +40,16 @@ export default function Books() {
     const container = scrollContainerRef.current;
     if (!container) return;
 
-    const scrollAmount = Math.max(300, Math.round(container.clientWidth * 0.8));
+    const scrollAmount = Math.max(184, Math.round(container.clientWidth * 0.8));
     const newScrollLeft =
       direction === "left"
         ? container.scrollLeft - scrollAmount
         : container.scrollLeft + scrollAmount;
 
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     container.scrollTo({
       left: newScrollLeft,
-      behavior: "smooth",
+      behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   };
 
@@ -111,7 +112,7 @@ export default function Books() {
             {/* Scrollable Books */}
             <div
               ref={scrollContainerRef}
-              className="overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory"
+              className="overflow-x-auto pt-1 px-1 pb-2 scrollbar-hide snap-x snap-mandatory"
             >
               <div className="flex gap-6">
                 {books.map((book) => {
@@ -131,7 +132,7 @@ export default function Books() {
                         {book.coverUrl ? (
                           <Image
                             src={book.coverUrl}
-                            alt={`${book.title} by ${book.author}`}
+                            alt=""
                             fill
                             sizes="160px"
                             className="object-cover"

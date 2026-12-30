@@ -32,7 +32,7 @@ export const experience: Experience[] = [
         title: "Embedded Systems & Production Triage",
         bullets: [
           "Built embedded Rust services and root-caused intermittent, long-running failures in production",
-          "Debugged embedded Linux issues from application code down to kernel drivers",
+          "Debug embedded Linux issues from application code down to kernel drivers",
         ],
       },
     ],

@@ -34,9 +34,9 @@ export default function Hero() {
 
             <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto md:mx-0">
               I&apos;m a software engineer based in Los Angeles with 12+ years of experience
-              tackling challenging problems across defense hardware, quantum computing, machine
-              learning, and geospatial visualization. I specialize in bridging the gap between
-              engineering and operations, collaborating closely with factory technicians,
+              tackling challenging problems across defense hardware, hardware test automation,
+              machine learning, and geospatial visualization. I specialize in bridging the gap
+              between engineering and operations, collaborating closely with factory technicians,
               physicists, and annotators to build reliable software. I&apos;m currently a Software
               Engineer at Anduril Industries, where I lead end-of-line test and burn-in software for
               Sentry tower pan-tilt units, own station imaging and NixOS releases, and work hands-on
@@ -49,7 +49,7 @@ export default function Hero() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold shadow-lg shadow-emerald-500/25 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold shadow-lg shadow-emerald-500/25 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 <FaFileAlt aria-hidden="true" />
                 <span>Resume</span>

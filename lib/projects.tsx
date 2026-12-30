@@ -11,6 +11,7 @@ export const projects: Project[] = [
     technologies: ["Python", "OpenGL", "NumPy", "Librosa", "Spleeter"],
     githubUrl: "https://github.com/nate-h/Whirling",
     liveUrl: "https://vimeo.com/454955980",
+    liveLabel: "Video Demo",
     bgColor: "bg-black",
     fullDescription: (
       <>
@@ -93,6 +94,7 @@ export const projects: Project[] = [
     technologies: ["Python", "OpenCV", "Jupyter Notebook", "NumPy"],
     githubUrl: "https://github.com/nate-h/image-effects",
     liveUrl: "https://github.com/nate-h/image-effects/blob/main/run.ipynb",
+    liveLabel: "Notebook",
     bgColor: "bg-slate-900",
     fullDescription: (
       <>
@@ -101,6 +103,7 @@ export const projects: Project[] = [
           src="/logos/image-effects-2.png"
           width={1626}
           height={1244}
+          sizes="(max-width: 896px) 100vw, 832px"
           className="mb-6 h-auto w-full rounded-lg"
         />
         <p>
@@ -110,9 +113,9 @@ export const projects: Project[] = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Jupyter notebook containing
+            Jupyter notebook
           </a>{" "}
-          a couple dozen image transformations built primarily with OpenCV and NumPy.
+          containing a couple dozen image transformations built primarily with OpenCV and NumPy.
         </p>
         <p>
           I enjoy working on visual problems, whether it&apos;s game development, frontend tooling,
@@ -264,6 +267,7 @@ export const projects: Project[] = [
     imageUrl: "/logos/mario.jpg",
     technologies: ["C++", "SDL"],
     liveUrl: "https://www.youtube.com/watch?v=EMslyjWIPGo",
+    liveLabel: "Video Demo",
     bgColor: "bg-black",
     fullDescription: (
       <>
@@ -293,6 +297,7 @@ export const projects: Project[] = [
     imageUrl: "/logos/mytunes.png",
     technologies: ["Java", "JavaZOOM"],
     liveUrl: "https://www.youtube.com/watch?v=1c4erMvMnVQ",
+    liveLabel: "Video Demo",
     bgColor: "bg-slate-900",
     fullDescription: (
       <>
@@ -307,7 +312,7 @@ export const projects: Project[] = [
         </div>
         <p>
           Before streaming took over, I built MyTunes to make organizing a large local music library
-          faster than iTunes. Building it taught me multithread synchronization, object
+          faster than iTunes. Building it taught me multithreaded synchronization, object
           serialization, regex filtering, and Swing UI development.
         </p>
         <p>

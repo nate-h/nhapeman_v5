@@ -8,6 +8,7 @@ import { Project } from "@/types";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
@@ -32,6 +33,28 @@ export default function Projects() {
       if (e.key === "Escape") {
         setSelectedProject(null);
         openerRef.current?.focus();
+        return;
+      }
+
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (e.shiftKey) {
+          if (active === first || !dialogRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -45,7 +68,7 @@ export default function Projects() {
   const renderCard = (project: Project) => (
     <article
       key={project.id}
-      className="relative flex flex-col bg-slate-900/75 backdrop-blur-md rounded-xl border border-emerald-500/25 overflow-hidden hover:border-cyan-400/60 focus-within:ring-2 focus-within:ring-cyan-400 transition-all duration-300 group hover:shadow-2xl hover:shadow-emerald-500/20"
+      className="relative flex flex-col bg-slate-900/75 backdrop-blur-md rounded-xl border border-emerald-500/25 overflow-hidden hover:border-cyan-400/60 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-cyan-400 transition-all duration-300 group hover:shadow-2xl hover:shadow-emerald-500/20"
     >
       <div
         className={`relative h-48 overflow-hidden flex items-center justify-center p-3 ${project.bgColor || "bg-slate-950"}`}
@@ -113,7 +136,7 @@ export default function Projects() {
                 className="flex items-center gap-1.5 text-emerald-300 hover:text-cyan-300 transition-colors text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <FaExternalLinkAlt aria-hidden="true" />
-                <span>Live Demo</span>
+                <span>{project.liveLabel ?? "Live Demo"}</span>
               </a>
             )}
           </div>
@@ -147,10 +170,11 @@ export default function Projects() {
       {/* Accessible Project Detail Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
           onClick={closeProject}
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -158,7 +182,7 @@ export default function Projects() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Non-scrolling Modal Header */}
-            <div className="relative flex-shrink-0 bg-gradient-to-r from-emerald-800/90 via-teal-800/90 to-cyan-800/90 border-b border-emerald-500/30 p-6 pr-16">
+            <div className="relative z-10 flex-shrink-0 bg-gradient-to-r from-emerald-800/90 via-teal-800/90 to-cyan-800/90 border-b border-emerald-500/30 p-6 pr-16">
               <button
                 ref={closeButtonRef}
                 type="button"
@@ -188,7 +212,7 @@ export default function Projects() {
             </div>
 
             {/* Scrollable Modal Body */}
-            <div className="overflow-y-auto p-6 sm:p-8">
+            <div className="min-h-0 overflow-y-auto p-6 sm:p-8">
               <div className="project-prose max-w-none">
                 {selectedProject.fullDescription ? (
                   selectedProject.fullDescription
@@ -205,7 +229,7 @@ export default function Projects() {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 rounded-lg font-semibold transition-all shadow-lg shadow-emerald-500/25 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 rounded-lg font-semibold transition-all shadow-lg shadow-emerald-500/25 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                     >
                       <FaGithub aria-hidden="true" />
                       <span>View Code</span>
@@ -219,7 +243,7 @@ export default function Projects() {
                       className="flex items-center gap-2 px-5 py-2.5 bg-transparent border border-emerald-400 hover:border-cyan-300 hover:bg-emerald-900/30 rounded-lg font-semibold transition-all text-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                     >
                       <FaExternalLinkAlt aria-hidden="true" />
-                      <span>Live Demo</span>
+                      <span>{selectedProject.liveLabel ?? "Live Demo"}</span>
                     </a>
                   )}
                 </div>
