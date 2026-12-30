@@ -58,11 +58,13 @@ jobs:
               JSON.stringify({ schemaVersion: 1, label: "coverage", message: `${pct}%`, color })
             );
           '
+          cp vercel.json /tmp/vercel.json
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout --orphan badges
           git rm -rf . > /dev/null 2>&1 || true
           cp /tmp/coverage.json coverage.json
-          git add coverage.json
-          git commit -m "Update test coverage badge"
+          cp /tmp/vercel.json vercel.json
+          git add coverage.json vercel.json
+          git commit -m "Update test coverage badge [skip ci]"
           git push --force origin badges
