@@ -31,4 +31,23 @@ describe("CopyEmailButton", () => {
       "Copy"
     );
   });
+
+  it("falls back to execCommand when clipboard API is unavailable", async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+    const execCommand = vi.fn().mockReturnValue(true);
+    Object.defineProperty(document, "execCommand", {
+      value: execCommand,
+      configurable: true,
+    });
+
+    render(<CopyEmailButton />);
+    await user.click(screen.getByRole("button", { name: /copy nhapeman@gmail\.com/i }));
+
+    expect(execCommand).toHaveBeenCalledWith("copy");
+    expect(screen.getByText("Copied!")).toBeInTheDocument();
+  });
 });

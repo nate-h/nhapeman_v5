@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -31,8 +34,35 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
-      - name: Run tests
-        run: npm test
+      - name: Run tests with coverage
+        run: npm run test:coverage
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Publish coverage badge data
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const summary = JSON.parse(fs.readFileSync("coverage/coverage-summary.json", "utf8"));
+            const pct = Math.round(summary.total.lines.pct);
+            const color =
+              pct >= 80 ? "brightgreen" :
+              pct >= 70 ? "green" :
+              pct >= 60 ? "yellowgreen" :
+              pct >= 50 ? "yellow" :
+              pct >= 40 ? "orange" : "red";
+            fs.writeFileSync(
+              "/tmp/coverage.json",
+              JSON.stringify({ schemaVersion: 1, label: "coverage", message: `${pct}%`, color })
+            );
+          '
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan badges
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/coverage.json coverage.json
+          git add coverage.json
+          git commit -m "Update test coverage badge"
+          git push --force origin badges

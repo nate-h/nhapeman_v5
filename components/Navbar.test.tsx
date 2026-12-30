@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Navbar from "./Navbar";
 
@@ -18,7 +18,7 @@ describe("Navbar", () => {
     expect(screen.getAllByText("Resume").length).toBeGreaterThan(0);
   });
 
-  it("should toggle mobile menu when button is clicked", async () => {
+  it("should toggle mobile menu and close on Escape", async () => {
     const user = userEvent.setup();
     render(<Navbar />);
 
@@ -26,15 +26,35 @@ describe("Navbar", () => {
     expect(menuButton).toBeInTheDocument();
 
     // Mobile menu should not be visible initially
-    const mobileLinks = screen.getAllByText("Home");
-    expect(mobileLinks.length).toBe(1); // Only desktop link
+    expect(screen.getAllByText("Home").length).toBe(1);
 
     // Click to open
     await user.click(menuButton);
+    expect(screen.getAllByText("Home").length).toBe(2);
 
-    // Mobile menu should now be visible
-    const mobileLinksAfterClick = screen.getAllByText("Home");
-    expect(mobileLinksAfterClick.length).toBe(2); // Desktop + mobile link
+    // Escape closes mobile menu
+    await user.keyboard("{Escape}");
+    expect(screen.getAllByText("Home").length).toBe(1);
+  });
+
+  it("should update style on scroll and smooth-scroll anchor clicks", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.fn();
+    const target = document.createElement("section");
+    target.id = "experience";
+    target.scrollIntoView = scrollIntoView;
+    document.body.appendChild(target);
+
+    render(<Navbar />);
+
+    Object.defineProperty(window, "scrollY", { value: 120, configurable: true });
+    fireEvent.scroll(window);
+    expect(screen.getByRole("navigation").className).toContain("bg-slate-950/95");
+
+    await user.click(screen.getByRole("link", { name: "Experience" }));
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
+
+    document.body.removeChild(target);
   });
 
   it("should render logo image", () => {

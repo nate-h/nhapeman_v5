@@ -8,6 +8,19 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "json-summary"],
+      include: ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
+      exclude: [
+        "**/*.test.{ts,tsx}",
+        "app/layout.tsx",
+        "app/opengraph-image.tsx",
+        "app/twitter-image.tsx",
+        "app/robots.ts",
+        "app/sitemap.ts",
+      ],
+    },
   },
   resolve: {
     alias: {

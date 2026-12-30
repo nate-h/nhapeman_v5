@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { experience, education, projects, books } from "./data";
+import { experience, education } from "./experience";
+import { projects } from "./projects";
+import { books } from "./books";
 
 describe("Data exports", () => {
   it("should export experience array with structured groups", () => {

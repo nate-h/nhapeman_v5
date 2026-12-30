@@ -12,7 +12,7 @@ export interface Project {
   bgColor?: string;
 }
 
-export interface ExperienceGroup {
+interface ExperienceGroup {
   title: string;
   bullets: string[];
 }
