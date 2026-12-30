@@ -5,6 +5,7 @@ import Alien from "./Alien";
 import Star from "./Star";
 import Asteroid from "./Asteroid";
 import Spaceship from "./Spaceship";
+import Planet from "./Planet";
 
 interface AsteroidState {
   x: number;
@@ -30,6 +31,29 @@ interface AlienState {
   y: number;
   direction: 1 | -1;
   zigzagDirection: 1 | -1;
+}
+
+interface ShootingStarState {
+  active: boolean;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  angle: number;
+  age: number;
+  duration: number;
+  cooldown: number;
+}
+
+interface LaserBoltState {
+  active: boolean;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  angle: number;
+  age: number;
+  duration: number;
 }
 
 const ALIEN_COLORS = ["#2dd4bf", "#38bdf8", "#94a3b8"] as const;
@@ -64,12 +88,14 @@ const ASTEROID_META = Array.from({ length: 10 }, (_, id) => ({
   nx: rng(),
   ny: rng(),
   rotation: rng() * 360,
-  rotationSpeed: (rng() - 0.5) * 0.8,
+  rotationSpeed: (rng() - 0.5) * 0.7,
   velocityX: (rng() - 0.5) * 0.6,
   velocityY: (rng() - 0.5) * 0.6,
-  size: Math.round(20 + rng() * 25),
-  shape: Math.floor(rng() * 3),
+  size: Math.round(24 + rng() * 28),
+  shape: Math.floor(rng() * 4),
 }));
+
+const LASER_POOL = [0, 1] as const;
 
 function subscribeReducedMotion(callback: () => void) {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -93,6 +119,9 @@ export default function ParallaxSpace() {
   );
 
   const starLayerRef = useRef<HTMLDivElement>(null);
+  const planetRef = useRef<HTMLDivElement>(null);
+  const shootingStarRef = useRef<HTMLDivElement>(null);
+  const laserRefs = useRef<(HTMLDivElement | null)[]>([]);
   const asteroidRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spaceshipRefs = useRef<(HTMLDivElement | null)[]>([]);
   const alienRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -137,7 +166,7 @@ export default function ParallaxSpace() {
       return {
         x: viewportWidth * [0.5, 0.33, 0.4][i],
         y: viewportHeight * [0.5, 2.0, 1.5][i],
-        vx: 0,
+        vx: 1.5,
         vy: 0,
         rotation: 0,
         targetX: t.x,
@@ -151,6 +180,30 @@ export default function ParallaxSpace() {
       { x: viewportWidth * 0.7, y: viewportHeight * 2.4, direction: -1, zigzagDirection: 1 },
     ];
 
+    const shootingStar: ShootingStarState = {
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      age: 0,
+      duration: 850,
+      cooldown: 3200,
+    };
+
+    const lasers: LaserBoltState[] = LASER_POOL.map(() => ({
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      age: 0,
+      duration: 620,
+    }));
+    let laserCooldown = 3800;
+
     let scrollY = window.scrollY;
     let rafId: number | null = null;
     let lastTime = performance.now();
@@ -161,6 +214,37 @@ export default function ParallaxSpace() {
       if (starLayerRef.current) {
         starLayerRef.current.style.transform = `translate3d(0, ${-scrollY * 0.15}px, 0)`;
       }
+
+      // Distant ringed planet on deepest parallax layer (0.08x scroll speed)
+      if (planetRef.current) {
+        const planetX = viewportWidth * 0.87;
+        const planetY = viewportHeight * 0.78 - scrollY * 0.08;
+        planetRef.current.style.transform = `translate3d(${planetX}px, ${planetY}px, 0) translate(-50%, -50%)`;
+      }
+
+      if (shootingStarRef.current) {
+        if (shootingStar.active) {
+          const progress = shootingStar.age / shootingStar.duration;
+          const opacity = Math.sin(progress * Math.PI) * 0.65;
+          shootingStarRef.current.style.opacity = opacity.toFixed(3);
+          shootingStarRef.current.style.transform = `translate3d(${shootingStar.x}px, ${shootingStar.y}px, 0) rotate(${shootingStar.angle}deg)`;
+        } else {
+          shootingStarRef.current.style.opacity = "0";
+        }
+      }
+
+      lasers.forEach((bolt, i) => {
+        const el = laserRefs.current[i];
+        if (!el) return;
+        if (bolt.active) {
+          const progress = bolt.age / bolt.duration;
+          const opacity = (1 - progress * progress) * 0.6;
+          el.style.opacity = opacity.toFixed(3);
+          el.style.transform = `translate3d(${bolt.x}px, ${bolt.y - parallaxOffset}px, 0) translate(-50%, -50%) rotate(${bolt.angle}deg)`;
+        } else {
+          el.style.opacity = "0";
+        }
+      });
 
       asteroids.forEach((a, i) => {
         const el = asteroidRefs.current[i];
@@ -185,11 +269,13 @@ export default function ParallaxSpace() {
     };
 
     const step = (now: number) => {
-      const dt = Math.min(now - lastTime, 50) / 16.667;
+      const deltaMs = Math.min(now - lastTime, 50);
+      const dt = deltaMs / 16.667;
       lastTime = now;
 
       const speed = 1.5;
 
+      // Update asteroids
       for (const a of asteroids) {
         a.x += a.velocityX * dt;
         a.y += a.velocityY * dt;
@@ -201,6 +287,7 @@ export default function ParallaxSpace() {
         if (a.y > fieldHeight + 50) a.y = -50;
       }
 
+      // Update spaceships (with gentle asteroid avoidance)
       for (let i = 0; i < spaceships.length; i++) {
         const s = spaceships[i];
         const dx = s.targetX - s.x;
@@ -214,8 +301,21 @@ export default function ParallaxSpace() {
         }
 
         if (dist > 0.001) {
-          const desiredVx = (dx / dist) * speed;
-          const desiredVy = (dy / dist) * speed;
+          let desiredVx = (dx / dist) * speed;
+          let desiredVy = (dy / dist) * speed;
+
+          // Subtle obstacle avoidance around nearby asteroids
+          for (const a of asteroids) {
+            const ax = s.x - a.x;
+            const ay = s.y - a.y;
+            const aDist = Math.hypot(ax, ay);
+            if (aDist > 0.001 && aDist < 105) {
+              const push = ((105 - aDist) / 105) * 1.4;
+              desiredVx += (ax / aDist) * push;
+              desiredVy += (ay / aDist) * push;
+            }
+          }
+
           const steer = Math.min(1, 0.03 * dt);
           s.vx += (desiredVx - s.vx) * steer;
           s.vy += (desiredVy - s.vy) * steer;
@@ -232,6 +332,7 @@ export default function ParallaxSpace() {
         s.rotation = Math.atan2(s.vy, s.vx) * (180 / Math.PI);
       }
 
+      // Update aliens
       const leftBound = viewportWidth * 0.1;
       const rightBound = viewportWidth * 0.9;
       for (let i = 0; i < aliens.length; i++) {
@@ -254,6 +355,73 @@ export default function ParallaxSpace() {
         } else if (a.x <= leftBound) {
           a.x = leftBound;
           a.zigzagDirection = 1;
+        }
+      }
+
+      // Occasional shooting star across the viewport
+      if (shootingStar.active) {
+        shootingStar.age += deltaMs;
+        shootingStar.x += shootingStar.vx * dt;
+        shootingStar.y += shootingStar.vy * dt;
+        if (shootingStar.age >= shootingStar.duration) {
+          shootingStar.active = false;
+          shootingStar.cooldown = 7500 + Math.random() * 6500;
+        }
+      } else {
+        shootingStar.cooldown -= deltaMs;
+        if (shootingStar.cooldown <= 0) {
+          const goRight = Math.random() > 0.35;
+          const angleDeg = goRight ? 22 + Math.random() * 18 : 140 + Math.random() * 18;
+          const rad = (angleDeg * Math.PI) / 180;
+          const starSpeed = 9 + Math.random() * 4;
+          shootingStar.active = true;
+          shootingStar.age = 0;
+          shootingStar.duration = 750 + Math.random() * 300;
+          shootingStar.x = goRight
+            ? viewportWidth * (0.05 + Math.random() * 0.45)
+            : viewportWidth * (0.5 + Math.random() * 0.45);
+          shootingStar.y = viewportHeight * (0.05 + Math.random() * 0.35);
+          shootingStar.vx = Math.cos(rad) * starSpeed;
+          shootingStar.vy = Math.sin(rad) * starSpeed;
+          shootingStar.angle = angleDeg;
+        }
+      }
+
+      // Occasional subtle spaceship laser blip
+      laserCooldown -= deltaMs;
+      if (laserCooldown <= 0) {
+        const freeBolt = lasers.find((b) => !b.active);
+        if (freeBolt) {
+          const parallaxOffset = scrollY * 0.3;
+          // Prefer a spaceship currently near the visible viewport
+          const visibleShips = spaceships.filter((s) => {
+            const screenY = s.y - parallaxOffset;
+            return screenY > 40 && screenY < viewportHeight - 40;
+          });
+          const pool = visibleShips.length > 0 ? visibleShips : spaceships;
+          const shooter = pool[Math.floor(Math.random() * pool.length)];
+          const rad = (shooter.rotation * Math.PI) / 180;
+          const boltSpeed = 6.5;
+
+          freeBolt.active = true;
+          freeBolt.age = 0;
+          freeBolt.duration = 560 + Math.random() * 180;
+          freeBolt.x = shooter.x + Math.cos(rad) * 18;
+          freeBolt.y = shooter.y + Math.sin(rad) * 18;
+          freeBolt.vx = Math.cos(rad) * boltSpeed;
+          freeBolt.vy = Math.sin(rad) * boltSpeed;
+          freeBolt.angle = shooter.rotation;
+        }
+        laserCooldown = 4500 + Math.random() * 4500;
+      }
+
+      for (const bolt of lasers) {
+        if (!bolt.active) continue;
+        bolt.age += deltaMs;
+        bolt.x += bolt.vx * dt;
+        bolt.y += bolt.vy * dt;
+        if (bolt.age >= bolt.duration) {
+          bolt.active = false;
         }
       }
 
@@ -320,6 +488,44 @@ export default function ParallaxSpace() {
         ))}
       </div>
 
+      {/* Distant ringed planet (deepest parallax layer) */}
+      <div ref={planetRef} className="absolute top-0 left-0 will-change-transform">
+        <Planet />
+      </div>
+
+      {/* Occasional shooting star */}
+      <div
+        ref={shootingStarRef}
+        className="absolute top-0 left-0 will-change-transform opacity-0"
+        style={{
+          width: "110px",
+          height: "2px",
+          background:
+            "linear-gradient(to left, rgba(248, 250, 252, 0.95), rgba(103, 232, 249, 0.55) 35%, transparent)",
+          borderRadius: "9999px",
+          boxShadow: "0 0 6px rgba(103, 232, 249, 0.45)",
+        }}
+      />
+
+      {/* Subtle spaceship laser pulses */}
+      {LASER_POOL.map((i) => (
+        <div
+          key={i}
+          ref={(el) => {
+            laserRefs.current[i] = el;
+          }}
+          className="absolute top-0 left-0 will-change-transform opacity-0"
+          style={{
+            width: "18px",
+            height: "2.5px",
+            background:
+              "linear-gradient(to left, rgba(207, 250, 254, 0.95), rgba(45, 212, 191, 0.7) 55%, transparent)",
+            borderRadius: "9999px",
+            boxShadow: "0 0 6px rgba(34, 211, 238, 0.55)",
+          }}
+        />
+      ))}
+
       {/* Asteroids */}
       {ASTEROID_META.map((asteroid, i) => (
         <div
@@ -329,7 +535,7 @@ export default function ParallaxSpace() {
           }}
           className="absolute top-0 left-0 will-change-transform"
         >
-          <Asteroid size={asteroid.size} shape={asteroid.shape} />
+          <Asteroid id={asteroid.id} size={asteroid.size} shape={asteroid.shape} />
         </div>
       ))}
 

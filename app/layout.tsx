@@ -71,7 +71,7 @@ export default function RootLayout({
         <div
           aria-hidden="true"
           className="fixed inset-0 -z-10 bg-repeat bg-auto pointer-events-none"
-          style={{ backgroundImage: 'url("/logos/space-bg.png")' }}
+          style={{ backgroundImage: 'url("/logos/space-bg.webp")' }}
         />
         <ParallaxSpace />
         <script
