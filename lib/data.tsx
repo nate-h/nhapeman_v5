@@ -719,6 +719,7 @@ export const books: Book[] = [
   { title: "Zero to One", author: "Peter Thiel", coverUrl: "/books/zero-to-one.jpg" },
   { title: "Atomic Habits", author: "James Clear", coverUrl: "/books/atomic-habits.jpg" },
   { title: "Apple in China", author: "Jack Linchuan Qiu", coverUrl: "/books/apple-in-china.jpg" },
+  { title: "Chip War", author: "Chris Miller", coverUrl: "/books/chip-war.jpg" },
   { title: "Skunk Works", author: "Ben Rich", coverUrl: "/books/skunk-works.jpg" },
   {
     title: "Influence: The Psychology of Persuasion",
