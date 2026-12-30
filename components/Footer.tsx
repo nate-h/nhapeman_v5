@@ -1,4 +1,5 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt, FaArrowUp } from "react-icons/fa";
+import CopyEmailButton from "@/components/CopyEmailButton";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,13 +14,19 @@ export default function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-5 text-sm">
-            <a
-              href="mailto:nhapeman@gmail.com"
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <FaEnvelope aria-hidden="true" />
-              <span>Email</span>
-            </a>
+            <span className="inline-flex items-center gap-2">
+              <a
+                href="mailto:nhapeman@gmail.com"
+                className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <FaEnvelope aria-hidden="true" />
+                <span>Email</span>
+              </a>
+              <span className="text-slate-600" aria-hidden="true">
+                /
+              </span>
+              <CopyEmailButton variant="inline" />
+            </span>
             <a
               href="https://github.com/nate-h"
               target="_blank"

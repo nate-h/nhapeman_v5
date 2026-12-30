@@ -32,20 +32,11 @@ export const metadata: Metadata = {
     siteName: "Nathanial Hapeman",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/space-bg-banner.jpg",
-        width: 1260,
-        height: 630,
-        alt: "Nathanial Hapeman Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nathanial Hapeman | Senior Software Engineer",
     description: siteDescription,
-    images: ["/space-bg-banner.jpg"],
   },
 };
 

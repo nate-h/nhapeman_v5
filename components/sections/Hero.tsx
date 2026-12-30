@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa";
+import CopyEmailButton from "@/components/CopyEmailButton";
 
 export default function Hero() {
   return (
@@ -61,7 +62,9 @@ export default function Hero() {
                 View Experience
               </a>
 
-              <div className="flex items-center gap-5 md:ml-2">
+              <CopyEmailButton />
+
+              <div className="flex items-center gap-5 md:ml-1">
                 <a
                   href="mailto:nhapeman@gmail.com"
                   className="text-emerald-300 hover:text-cyan-300 transition-all duration-300 text-2xl hover:scale-110 transform rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
