@@ -51,13 +51,14 @@ export default function Hero() {
             </p>
 
             <p className="text-lg text-slate-300 mb-8 leading-relaxed">
-              I'm a developer based in Los Angeles with over a decade of experience tackling
-              challenging problems in geospatial visualization, machine learning, and quantum
-              computing. I thrive on complex, interesting work and love collaborating with people
-              from different disciplines to build something greater than the sum of its parts. I'm
-              currently a Staff Software Engineer at HRL, where I lead development of an automated
-              wafer testing framework, write Python and TypeScript code, mentor engineers, conduct
-              code reviews, and work hands-on with physical testing systems.
+              I'm a software engineer based in Los Angeles with over a decade of experience tackling
+              challenging problems across defense hardware, quantum computing, machine learning, and
+              geospatial visualization. I specialize in bridging the gap between engineering and
+              operations, collaborating closely with factory technicians, physicists, and annotators
+              to build reliable software. I'm currently a Software Engineer at Anduril Industries,
+              where I lead end-of-line test and burn-in software for Sentry tower pan-tilt units,
+              own station imaging and NixOS releases, and work hands-on across Python, Rust, and
+              embedded Linux.
             </p>
 
             {/* Social Links */}

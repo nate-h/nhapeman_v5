@@ -4,16 +4,110 @@ import { Project, Skill, Experience, Book } from "@/types";
 export const experience: Experience[] = [
   {
     id: "1",
-    company: "HRL Laboratories",
-    logoUrl: "/logos/hrl.png",
-    position: "Full Stack Engineer",
-    period: "July 2021 - Present",
+    company: "Anduril Industries",
+    logoUrl: "/logos/anduril.svg",
+    position: "Software Engineer",
+    period: "May 2026 - Present",
     description: (
       <>
         <p>
-          HRL is a world leader in silicon-based spin qubits for quantum computing. I help in many
+          Anduril is a defense technology company building autonomous systems and hardware. I lead
+          the software for end-of-line testing and burn-in of Sentry tower pan-tilt units (PTUs),
+          owning architecture, releases, and production support while partnering daily with factory
+          EOL and MRO technicians.
+        </p>
+        <ul
+          style={{
+            marginLeft: "1.5rem",
+            marginTop: "0.5rem",
+            marginBottom: "0.5rem",
+            listStyleType: "disc",
+          }}
+        >
+          <li style={{ marginBottom: "0.75rem" }}>
+            <strong>End-of-Line Test &amp; Burn-In Software</strong>
+            <ul style={{ marginLeft: "1.5rem", marginTop: "0.25rem", listStyleType: "circle" }}>
+              <li>
+                Lead developer of Python-based end-of-line test and burn-in software for Sentry
+                tower pan-tilt units (PTUs)
+              </li>
+              <li>
+                Modernized the CLI/TUI (Typer, Textual) with live status, resumable runs, and a
+                single run command
+              </li>
+              <li>
+                Added automated hardware checks and improved factory throughput, helping reach
+                end-of-line coverage goals
+              </li>
+              <li>
+                Partner daily with production EOL and MRO technicians on trials, staged rollouts,
+                and rapid production triage
+              </li>
+            </ul>
+          </li>
+          <li style={{ marginBottom: "0.75rem" }}>
+            <strong>Factory Imaging, Releases &amp; CI Governance</strong>
+            <ul style={{ marginLeft: "1.5rem", marginTop: "0.25rem", listStyleType: "circle" }}>
+              <li>
+                Own imaging and flashing for factory stations across USB and netboot flows,
+                including retries and recovery handling
+              </li>
+              <li>
+                Run releases end to end with NixOS images, release gating, and staged station
+                rollouts
+              </li>
+              <li>
+                Enforced ruff, pyright, and automated tests in Nix builds with cross-repo
+                version-bump gates
+              </li>
+              <li>
+                Stood up new test stations and variants, helped launch PTU support at MRO for the
+                latest units, and brought secure boot verification to production units and factory
+                images
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Embedded Systems &amp; Production Triage</strong>
+            <ul style={{ marginLeft: "1.5rem", marginTop: "0.25rem", listStyleType: "circle" }}>
+              <li>
+                Built embedded Rust services and root-caused intermittent, long-running failures in
+                production
+              </li>
+              <li>Debugged embedded Linux issues from application code down to kernel drivers</li>
+            </ul>
+          </li>
+        </ul>
+      </>
+    ),
+    tags: [
+      "Python",
+      "Rust",
+      "Nix / NixOS",
+      "Embedded Linux",
+      "Hardware Integration",
+      "Manufacturing Test Automation",
+      "Typer",
+      "Textual",
+      "Pydantic",
+      "CI/CD",
+      "Pyright",
+      "Ruff",
+      "Secure Boot",
+    ],
+  },
+  {
+    id: "2",
+    company: "HRL Laboratories",
+    logoUrl: "/logos/hrl.png",
+    position: "Staff Fullstack Engineer",
+    period: "July 2021 - April 2026",
+    description: (
+      <>
+        <p>
+          HRL is a world leader in silicon-based spin qubits for quantum computing. I helped in many
           ways, primarily serving as lead architect and developer of a Python-based testing
-          framework. It is used on both new and existing systems for fully automated whole-wafer and
+          framework used on both new and existing systems for fully automated whole-wafer and
           packaged-device testing.
         </p>
         <ul
@@ -107,7 +201,7 @@ export const experience: Experience[] = [
     ],
   },
   {
-    id: "2",
+    id: "3",
     company: "Applied Invention",
     logoUrl: "/logos/applied-invention.png",
     position: "Software Engineer",
