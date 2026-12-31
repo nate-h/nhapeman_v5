@@ -158,8 +158,8 @@ export default function Projects() {
           Featured Projects
         </h2>
         <p className="text-center text-slate-300 mb-12 max-w-2xl mx-auto">
-          Selected personal projects exploring audio visualization, computer vision, and real-time
-          operator interfaces.
+          Selected personal projects exploring audio visualization, computer vision,
+          microcontrollers, and real-time operator interfaces.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

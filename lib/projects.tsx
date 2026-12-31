@@ -134,6 +134,51 @@ export const projects: Project[] = [
     ),
   },
   {
+    id: "10",
+    title: "Microcontroller Fun",
+    description:
+      "A collection of 10 Arduino Uno hardware demos exploring sensors, OLED/LCD displays, motors, sound, and breadboard mini-games in C++.",
+    imageUrl: "/logos/microcontroller-fun.jpg",
+    technologies: ["C++", "Arduino", "Sensors", "OLED / LCD"],
+    githubUrl: "https://github.com/nate-h/microcontroller-fun",
+    bgColor: "bg-black",
+    fullDescription: (
+      <>
+        <Image
+          alt="Collage of 10 Arduino Uno breadboard demos from Microcontroller Fun"
+          src="/logos/microcontroller-fun.jpg"
+          width={1280}
+          height={720}
+          sizes="(max-width: 896px) 100vw, 832px"
+          className="mb-6 h-auto w-full rounded-lg"
+        />
+        <p>
+          A growing collection of Arduino Uno sketches built while experimenting hands-on with
+          digital/analog I/O, sensors, displays, actuators, audio, and simple embedded games. Each
+          demo lives in its own folder with parts and wiring notes at the top of the sketch.
+        </p>
+        <h4>Included Demos</h4>
+        <ul>
+          <li>
+            <strong>Games &amp; Displays:</strong> Playable Snake on a 128x64 OLED with four
+            directional buttons, an OLED/buzzer reaction timer, and a live 16x2 LCD temperature
+            readout with unit toggling.
+          </li>
+          <li>
+            <strong>Sensors &amp; Actuators:</strong> Ultrasonic distance indicator on a six-LED bar
+            graph, joystick-driven servo steering plus DC motor speed/direction control, directional
+            LED joystick mixer, and potentiometer LED dimming.
+          </li>
+          <li>
+            <strong>Audio &amp; Logic:</strong> An 8-key button piano with simple chord support, an
+            &ldquo;Ode to Joy&rdquo; buzzer lightshow, and a pedestrian-crossing traffic light
+            controller.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: "2",
     title: "Drone Command & Control",
     description:
@@ -320,67 +365,6 @@ export const projects: Project[] = [
           hotkeys for inserting tracks and indicators showing playlist membership. Track metadata
           was indexed once into a hash map and serialized to disk so startup and lookups stayed
           fast, while audio playback ran on dedicated threads alongside live regex search.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "8",
-    title: "My thoughts on learning Vue",
-    description:
-      "Notes from rewriting my previous personal website (v3) in Vue and Sass after years of working with AngularJS.",
-    imageUrl: "/logos/vue-logo.png",
-    technologies: ["Vue 3", "Sass", "TypeScript"],
-    githubUrl: "https://github.com/nate-h/nhapeman.com_v3",
-    bgColor: "bg-slate-900",
-    fullDescription: (
-      <>
-        <div className="mb-6 flex justify-center">
-          <Image
-            src="/logos/vue-logo.png"
-            alt="Vue Logo"
-            width={200}
-            height={200}
-            className="h-auto w-40 object-contain"
-          />
-        </div>
-        <p>
-          I wrote my previous personal website (version 3) using Vue and Sass as a learning
-          experience coming from an AngularJS background.{" "}
-          <a
-            href="https://github.com/nate-h/nhapeman.com_v3"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Check out the code here.
-          </a>{" "}
-          Building it from scratch gave me room to practice clean abstractions and the{" "}
-          <a
-            href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            DRY principle
-          </a>{" "}
-          without production deadline pressure.
-        </p>
-        <p>
-          Compared to AngularJS, Vue&apos;s documentation was clear and approachable. AngularJS docs
-          often defined concepts in terms of other framework-specific jargon, so you almost needed
-          to understand everything at once just to understand one piece.
-        </p>
-        <p>
-          Vue struck a great balance between flexibility and structure: formal places for props,
-          watchers, methods, and lifecycle hooks kept components readable, and{" "}
-          <a
-            href="https://vuejs.org/guide/scaling-up/sfc.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Single File Components
-          </a>{" "}
-          made it painless to break interfaces into small, focused pieces without juggling three
-          separate files per component.
         </p>
       </>
     ),
