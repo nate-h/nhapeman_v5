@@ -12,73 +12,123 @@ interface Crater {
   rotate?: number;
 }
 
+interface AsteroidPalette {
+  lit: string;
+  mid: string;
+  dark: string;
+  deep: string;
+  rimHighlight: string;
+  outline: string;
+}
+
 interface AsteroidVariant {
   outline: string;
   litFacet: string;
-  shadowFacet: string;
-  ridge: string;
+  shadowBand: string;
+  cracks: string[];
   craters: Crater[];
+  palette: AsteroidPalette;
 }
 
+// Weathered basalt-grey and muted iron-umber rock palettes (inspired by classic illustrated space rocks)
+const PALETTES: Record<"slate" | "umber" | "granite" | "basalt", AsteroidPalette> = {
+  slate: {
+    lit: "#8c95a3",
+    mid: "#5c6472",
+    dark: "#363c46",
+    deep: "#1b1f26",
+    rimHighlight: "#b6c0cf",
+    outline: "#131720",
+  },
+  umber: {
+    lit: "#99654d",
+    mid: "#6b4332",
+    dark: "#42271c",
+    deep: "#22130d",
+    rimHighlight: "#c28b70",
+    outline: "#1a0f0a",
+  },
+  granite: {
+    lit: "#857d76",
+    mid: "#59524c",
+    dark: "#36312d",
+    deep: "#1c1917",
+    rimHighlight: "#aba29a",
+    outline: "#151311",
+  },
+  basalt: {
+    lit: "#73828c",
+    mid: "#4a5760",
+    dark: "#2c353c",
+    deep: "#151b20",
+    rimHighlight: "#9bb0bd",
+    outline: "#0f151a",
+  },
+};
+
 const VARIANTS: AsteroidVariant[] = [
-  // 0: Chunky angular space boulder
+  // 0: Irregular notched basalt rock (deep upper-right chip, flat bottom ridge)
   {
     outline:
-      "M 34 10 L 62 7 L 83 20 L 92 43 L 86 68 L 69 86 L 44 92 L 22 82 L 10 61 L 12 35 L 22 18 Z",
-    litFacet: "M 34 10 L 62 7 L 56 32 L 30 38 L 12 35 L 22 18 Z",
-    shadowFacet: "M 56 32 L 83 20 L 92 43 L 86 68 L 69 86 L 44 92 L 50 62 Z",
-    ridge: "M 30 38 L 56 32 L 50 62 L 22 82",
+      "M 28 14 L 54 8 L 71 19 L 68 31 L 88 37 L 94 58 L 81 79 L 62 88 L 41 85 L 27 91 L 11 73 L 7 49 L 17 34 L 14 21 Z",
+    litFacet: "M 28 14 L 54 8 L 71 19 L 55 34 L 32 39 L 17 34 L 14 21 Z",
+    shadowBand:
+      "M 88 37 L 94 58 L 81 79 L 62 88 L 41 85 L 27 91 L 11 73 L 28 73 L 52 74 L 73 63 L 80 44 Z",
+    cracks: ["M 71 19 L 57 33 L 51 45", "M 17 34 L 32 39 L 38 50"],
     craters: [
-      { cx: 38, cy: 28, rx: 8, ry: 6, rotate: -18 },
-      { cx: 64, cy: 56, rx: 10, ry: 8, rotate: 22 },
-      { cx: 34, cy: 64, rx: 6, ry: 5, rotate: 10 },
-      { cx: 70, cy: 32, rx: 4.5, ry: 4, rotate: -10 },
+      { cx: 43, cy: 32, rx: 12, ry: 9, rotate: -18 },
+      { cx: 69, cy: 56, rx: 9.5, ry: 7.5, rotate: 24 },
+      { cx: 28, cy: 62, rx: 6, ry: 5, rotate: 12 },
     ],
+    palette: PALETTES.slate,
   },
-  // 1: Elongated tumbled asteroid
-  {
-    outline: "M 18 28 L 42 14 L 74 18 L 93 36 L 88 58 L 71 74 L 46 82 L 20 75 L 8 54 Z",
-    litFacet: "M 18 28 L 42 14 L 74 18 L 54 40 L 26 46 L 8 54 Z",
-    shadowFacet: "M 54 40 L 93 36 L 88 58 L 71 74 L 46 82 L 20 75 L 44 60 Z",
-    ridge: "M 26 46 L 54 40 L 44 60",
-    craters: [
-      { cx: 34, cy: 33, rx: 7, ry: 5, rotate: -25 },
-      { cx: 68, cy: 48, rx: 9, ry: 6.5, rotate: 15 },
-      { cx: 48, cy: 66, rx: 5.5, ry: 4, rotate: -8 },
-      { cx: 24, cy: 58, rx: 4.5, ry: 4, rotate: 30 },
-    ],
-  },
-  // 2: Jagged rocky shard
-  {
-    outline: "M 46 6 L 72 16 L 89 39 L 82 66 L 62 91 L 34 86 L 16 68 L 11 40 L 25 18 Z",
-    litFacet: "M 46 6 L 72 16 L 52 38 L 28 42 L 11 40 L 25 18 Z",
-    shadowFacet: "M 52 38 L 89 39 L 82 66 L 62 91 L 34 86 L 46 64 Z",
-    ridge: "M 28 42 L 52 38 L 46 64 L 62 91",
-    craters: [
-      { cx: 44, cy: 26, rx: 7.5, ry: 5.5, rotate: -12 },
-      { cx: 66, cy: 54, rx: 8.5, ry: 7, rotate: 28 },
-      { cx: 32, cy: 62, rx: 6, ry: 5, rotate: -20 },
-      { cx: 52, cy: 76, rx: 4, ry: 3.5, rotate: 12 },
-    ],
-  },
-  // 3: Notched monolith rock
+  // 1: Angular iron-umber asteroid chunk (jagged faceted silhouette)
   {
     outline:
-      "M 28 14 L 54 9 L 78 19 L 91 40 L 80 56 L 84 74 L 60 89 L 32 88 L 14 70 L 9 46 L 18 28 Z",
-    litFacet: "M 28 14 L 54 9 L 78 19 L 50 38 L 26 44 L 9 46 L 18 28 Z",
-    shadowFacet: "M 50 38 L 91 40 L 80 56 L 84 74 L 60 89 L 32 88 L 46 62 Z",
-    ridge: "M 26 44 L 50 38 L 46 62 L 32 88",
+      "M 17 32 L 35 12 L 62 11 L 84 25 L 93 48 L 80 65 L 84 78 L 57 89 L 33 82 L 22 86 L 9 64 L 14 48 Z",
+    litFacet: "M 17 32 L 35 12 L 62 11 L 52 34 L 28 43 L 14 48 Z",
+    shadowBand: "M 84 25 L 93 48 L 80 65 L 84 78 L 57 89 L 33 82 L 48 68 L 71 57 L 78 38 Z",
+    cracks: ["M 62 11 L 52 34 L 64 44", "M 80 65 L 66 61 L 57 71"],
     craters: [
-      { cx: 36, cy: 30, rx: 7, ry: 5.5, rotate: -14 },
-      { cx: 64, cy: 36, rx: 6.5, ry: 5, rotate: 18 },
-      { cx: 58, cy: 68, rx: 9, ry: 6.5, rotate: -10 },
-      { cx: 26, cy: 62, rx: 5, ry: 4.5, rotate: 20 },
+      { cx: 62, cy: 36, rx: 11, ry: 8.5, rotate: 20 },
+      { cx: 34, cy: 58, rx: 9, ry: 7, rotate: -22 },
+      { cx: 56, cy: 72, rx: 5.5, ry: 4.5, rotate: 10 },
     ],
+    palette: PALETTES.umber,
+  },
+  // 2: Elongated jagged space shard (distinctly non-circular)
+  {
+    outline:
+      "M 10 56 L 19 31 L 43 18 L 64 23 L 78 15 L 94 34 L 87 57 L 69 75 L 44 82 L 25 76 L 14 79 Z",
+    litFacet: "M 10 56 L 19 31 L 43 18 L 64 23 L 49 42 L 25 47 Z",
+    shadowBand: "M 94 34 L 87 57 L 69 75 L 44 82 L 25 76 L 38 64 L 64 59 L 81 43 Z",
+    cracks: ["M 64 23 L 54 38 L 61 50", "M 25 76 L 34 62"],
+    craters: [
+      { cx: 40, cy: 42, rx: 10.5, ry: 7.5, rotate: -26 },
+      { cx: 70, cy: 43, rx: 8, ry: 6.5, rotate: 18 },
+      { cx: 52, cy: 65, rx: 5.5, ry: 4, rotate: -10 },
+    ],
+    palette: PALETTES.granite,
+  },
+  // 3: Deeply pitted angular rock (sharp notches, strong 3D crater pockets)
+  {
+    outline:
+      "M 38 8 L 66 13 L 86 30 L 82 47 L 92 64 L 72 88 L 46 92 L 24 81 L 10 59 L 17 37 L 26 24 Z",
+    litFacet: "M 38 8 L 66 13 L 54 34 L 31 39 L 17 37 L 26 24 Z",
+    shadowBand: "M 86 30 L 82 47 L 92 64 L 72 88 L 46 92 L 24 81 L 44 76 L 68 67 L 75 45 Z",
+    cracks: ["M 82 47 L 68 45 L 59 54", "M 26 24 L 37 33"],
+    craters: [
+      { cx: 42, cy: 29, rx: 10, ry: 7.5, rotate: -14 },
+      { cx: 61, cy: 62, rx: 11.5, ry: 8.5, rotate: 28 },
+      { cx: 28, cy: 58, rx: 6.5, ry: 5, rotate: -20 },
+    ],
+    palette: PALETTES.basalt,
   },
 ];
 
 export default function Asteroid({ id, size, shape }: AsteroidProps) {
   const variant = VARIANTS[shape % VARIANTS.length];
+  const { palette } = variant;
   const baseGrad = `asteroidBase-${id}`;
   const clipId = `asteroidClip-${id}`;
 
@@ -89,37 +139,46 @@ export default function Asteroid({ id, size, shape }: AsteroidProps) {
       viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="opacity-50 drop-shadow-[0_2px_4px_rgba(2,6,23,0.6)]"
+      className="opacity-55 drop-shadow-[0_2px_5px_rgba(2,6,23,0.75)]"
     >
       <defs>
-        {/* Warm rocky brown gradient lit from upper-left to deep shadow at lower-right */}
-        <linearGradient id={baseGrad} x1="12%" y1="10%" x2="88%" y2="90%">
-          <stop offset="0%" stopColor="#a8896c" />
-          <stop offset="42%" stopColor="#6e523d" />
-          <stop offset="82%" stopColor="#3d2b1f" />
-          <stop offset="100%" stopColor="#1c130d" />
+        <linearGradient id={baseGrad} x1="12%" y1="8%" x2="88%" y2="92%">
+          <stop offset="0%" stopColor={palette.lit} />
+          <stop offset="48%" stopColor={palette.mid} />
+          <stop offset="85%" stopColor={palette.dark} />
+          <stop offset="100%" stopColor={palette.deep} />
         </linearGradient>
 
         <clipPath id={clipId}>
           <path d={variant.outline} />
         </clipPath>
+
+        {variant.craters.map((crater, idx) => (
+          <clipPath key={idx} id={`craterClip-${id}-${idx}`}>
+            <ellipse cx={crater.cx} cy={crater.cy} rx={crater.rx} ry={crater.ry} />
+          </clipPath>
+        ))}
       </defs>
 
       {/* Main rocky body */}
       <path d={variant.outline} fill={`url(#${baseGrad})`} />
 
-      {/* Faceted planes, ridges, and recessed impact craters clipped cleanly to silhouette */}
+      {/* Faceted planes, cel-shaded shadow band, rock cracks, and recessed crescent craters */}
       <g clipPath={`url(#${clipId})`}>
-        <path d={variant.litFacet} fill="#d6bda5" opacity="0.16" />
-        <path d={variant.shadowFacet} fill="#0e0906" opacity="0.38" />
-        <path
-          d={variant.ridge}
-          stroke="#d6bda5"
-          strokeWidth="1.2"
-          strokeOpacity="0.18"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d={variant.litFacet} fill={palette.rimHighlight} opacity="0.22" />
+        <path d={variant.shadowBand} fill={palette.deep} opacity="0.58" />
+
+        {variant.cracks.map((d, idx) => (
+          <path
+            key={idx}
+            d={d}
+            stroke={palette.outline}
+            strokeWidth="1.6"
+            strokeOpacity="0.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
 
         {variant.craters.map((crater, idx) => (
           <g
@@ -128,47 +187,61 @@ export default function Asteroid({ id, size, shape }: AsteroidProps) {
               crater.rotate ? `rotate(${crater.rotate} ${crater.cx} ${crater.cy})` : undefined
             }
           >
-            {/* Crater rim highlight on lower-right catching top-left light */}
+            {/* Outer sunlit bottom-right rim highlight */}
             <ellipse
-              cx={crater.cx + 0.9}
-              cy={crater.cy + 0.9}
+              cx={crater.cx + 1.1}
+              cy={crater.cy + 1.1}
               rx={crater.rx}
               ry={crater.ry}
               fill="none"
-              stroke="#c2a68a"
-              strokeWidth="1.3"
-              strokeOpacity="0.28"
+              stroke={palette.rimHighlight}
+              strokeWidth="1.6"
+              strokeOpacity="0.32"
             />
-            {/* Recessed crater floor */}
+            {/* Recessed crater basin (mid-dark stone, not a flat black dot) */}
             <ellipse
               cx={crater.cx}
               cy={crater.cy}
               rx={crater.rx}
               ry={crater.ry}
-              fill="#1f140d"
-              opacity="0.6"
+              fill={palette.dark}
             />
-            {/* Deeper inner shadow on upper-left wall */}
+            {/* Crescent upper-left inner wall shadow clipped to crater interior */}
+            <g clipPath={`url(#craterClip-${id}-${idx})`}>
+              <ellipse
+                cx={crater.cx}
+                cy={crater.cy}
+                rx={crater.rx}
+                ry={crater.ry}
+                fill={palette.deep}
+                opacity="0.85"
+              />
+              <ellipse
+                cx={crater.cx + crater.rx * 0.28}
+                cy={crater.cy + crater.ry * 0.3}
+                rx={crater.rx * 0.92}
+                ry={crater.ry * 0.92}
+                fill={palette.mid}
+                opacity="0.72"
+              />
+            </g>
+            {/* Crisp crater edge stroke */}
             <ellipse
-              cx={crater.cx - crater.rx * 0.18}
-              cy={crater.cy - crater.ry * 0.18}
-              rx={crater.rx * 0.72}
-              ry={crater.ry * 0.72}
-              fill="#0e0906"
-              opacity="0.45"
+              cx={crater.cx}
+              cy={crater.cy}
+              rx={crater.rx}
+              ry={crater.ry}
+              fill="none"
+              stroke={palette.outline}
+              strokeWidth="1.4"
+              strokeOpacity="0.65"
             />
           </g>
         ))}
       </g>
 
-      {/* Subtle rocky outline */}
-      <path
-        d={variant.outline}
-        stroke="#a8896c"
-        strokeOpacity="0.35"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
+      {/* Crisp dark rocky outline */}
+      <path d={variant.outline} stroke={palette.outline} strokeWidth="2.6" strokeLinejoin="round" />
     </svg>
   );
 }
