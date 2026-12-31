@@ -65,10 +65,10 @@ export default function Navbar() {
     <header>
       <nav
         aria-label="Primary"
-        className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+        className={`fixed w-full top-0 z-50 border-b shadow-lg transition-[background-color,border-color,box-shadow] duration-300 ${
           solidBg
-            ? "bg-slate-950/95 backdrop-blur-md shadow-lg shadow-emerald-500/15 border-b border-emerald-500/15"
-            : "bg-transparent"
+            ? "bg-slate-950/95 backdrop-blur-md shadow-emerald-500/15 border-emerald-500/15"
+            : "bg-slate-950/0 shadow-emerald-500/0 border-emerald-500/0"
         }`}
       >
         <div className="max-w-6xl mx-auto px-6">
