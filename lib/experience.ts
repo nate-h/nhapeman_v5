@@ -8,7 +8,7 @@ export const experience: Experience[] = [
     position: "Software Engineer",
     period: "May 2026 - Present",
     summary:
-      "Anduril is a defense technology company building autonomous systems and hardware. I lead the Python-based end-of-line test and burn-in software for Sentry tower pan-tilt units (PTUs), owning it end to end from architecture and station imaging to releases and production floor support alongside factory EOL and MRO technicians.",
+      "Anduril is a defense technology company building autonomous systems and hardware. I lead the Python-based end-of-line test and burn-in software for Sentry tower pan-tilt units (PTUs), owning architecture, station imaging, and releases while supporting factory EOL and MRO technicians.",
     groups: [
       {
         title: "End-of-Line Test & Burn-In Software",

@@ -39,8 +39,8 @@ export default function Hero() {
               engineering and operations, collaborating closely with factory technicians,
               physicists, and annotators to build reliable software. I&apos;m currently a Software
               Engineer at Anduril Industries, where I lead the Python-based end-of-line test and
-              burn-in software for Sentry tower pan-tilt units, owning it end to end from station
-              imaging and releases to production floor support.
+              burn-in software for Sentry tower pan-tilt units, owning station imaging and releases
+              while supporting production floor technicians.
             </p>
 
             {/* Primary CTAs & Social Links */}
